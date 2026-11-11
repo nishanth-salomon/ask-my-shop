@@ -1,0 +1,14 @@
+TITLE
+Habit Tracker App, Daily Habit Garden with Streaks and Weekly Review, Works Offline
+
+TAGS: habit tracker, habit garden, daily routine app, streak tracker, weekly review tool, offline habit app, routine planner, self care tracker, morning routine log, habit journal, goal tracker, consistency tool, plant a habit
+
+PRICE: $11.99
+
+DESCRIPTION
+Each habit is a plant. Log it on a day and the plant grows; miss a few days and it wilts, never disappears. A weekly review page shows the three habits that grew most. Works completely offline.
+
+HOW TO GET STARTED
+1. Download the single HTML file.
+2. Double-click it to open.
+3. Plant your first three habits.

@@ -1,0 +1,9 @@
+TITLE
+Focus Timer App, 25 Minute Sprint Planner with Task Log, Offline HTML Tool
+
+TAGS: focus timer, sprint planner, pomodoro style timer, task log app, deep work tool, study timer, work sprint tracker, offline timer app, productivity dashboard, focus session log, time blocking tool, concentration aid, daily focus planner
+
+PRICE: $8.99
+
+DESCRIPTION
+Focus Sprint Timer runs 25 minute sprints with a 5 minute break, and a longer 15 minute break after four sprints. Each sprint is logged against a task so the day ends with a record of where time went.

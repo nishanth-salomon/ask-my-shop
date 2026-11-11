@@ -1,0 +1,10 @@
+data
+logs
+eval/results
+**/__pycache__
+.pytest_cache
+.venv
+*.env
+.env
+*.jsonl
+tests

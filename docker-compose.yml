@@ -1,0 +1,45 @@
+# Postgres 16 + pgvector, plus the HTTP API.   docker compose up -d --build
+# One-off index build:  docker compose run --rm ingest        (indexes ./demo_corpus into schema "demo")
+# Then:  curl -s localhost:8000/health ; curl -s -X POST localhost:8000/search -H 'content-type: application/json' -d '{"query":"How many tags must a listing have?"}'
+# /ask needs ANTHROPIC_API_KEY in your shell (or a .env file next to this one); /search never does.
+# The database credentials are for a throwaway local database and are bound to localhost only.
+services:
+  askshop-pg:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: askshop
+      POSTGRES_PASSWORD: askshop_dev
+      POSTGRES_DB: askshop
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["askshop_pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U askshop -d askshop"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      askshop-pg: {condition: service_healthy}
+    environment: &appenv
+      ASKSHOP_PG_DSN: postgresql://askshop:askshop_dev@askshop-pg:5432/askshop
+      ASKSHOP_SCHEMA: demo
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ASKSHOP_API_TOKEN: ${ASKSHOP_API_TOKEN:-}
+    volumes: ["askshop_models:/app/data/models", "askshop_logs:/app/logs"]
+
+  ingest:
+    build: .
+    profiles: ["tools"]
+    depends_on:
+      askshop-pg: {condition: service_healthy}
+    environment: *appenv
+    volumes: ["askshop_models:/app/data/models"]
+    command: ["python", "-m", "askshop.ingest", "demo_corpus", "--schema", "demo"]
+
+volumes:
+  askshop_pgdata:
+  askshop_models:
+  askshop_logs:

@@ -1,0 +1,14 @@
+TITLE
+Budget Planner App, Monthly Budget Tracker and Bill Calendar, Offline HTML Dashboard
+
+TAGS: budget planner, bill tracker app, monthly budget, expense tracker, paycheck planner, money dashboard, offline budget app, savings goal tracker, debt snowball tool, budget for beginners, finance planner, spending log, bill calendar
+
+PRICE: $14.99
+
+DESCRIPTION
+Budget Planner turns your monthly income into a plan you can follow. Add income and bills once, and the bill calendar shows what is due this week. A savings goal bar fills as you log deposits. Everything stays on your device; nothing is uploaded.
+
+HOW TO GET STARTED
+1. Download the single HTML file.
+2. Double-click it to open in any browser.
+3. Enter your monthly income and your first three bills.
