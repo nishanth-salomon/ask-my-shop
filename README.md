@@ -1,5 +1,7 @@
 # Ask-My-Shop
 
+[![CI](https://github.com/nishanth-salomon/ask-my-shop/actions/workflows/ci.yml/badge.svg)](https://github.com/nishanth-salomon/ask-my-shop/actions/workflows/ci.yml)
+
 A multi-agent RAG system that answers questions **only from retrieved text, with verbatim citations**, and refuses or escalates
 when it cannot. Built and evaluated on a real, messy corpus (a private working tree of a digital-products shop: 684 documents,
 6,226 chunks). This repo ships the code, the evaluation harness, and a small **fictional demo corpus** so you can run everything
